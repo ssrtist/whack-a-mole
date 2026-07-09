@@ -341,7 +341,7 @@ function createFloatingText(x, y, text, color) {
 
 // Visual indicator activation
 function flashIndicator(side) {
-    const indicator = document.querySelector(`.keyboard-hints .${side}-side .button-capsule`);
+    const indicator = document.querySelector(`.super-button-hint.${side}-side .button-capsule`);
     if (indicator) {
         indicator.classList.add('active');
         setTimeout(() => indicator.classList.remove('active'), 100);
@@ -394,8 +394,9 @@ function finishCalibration(side, code, displayName) {
     button.textContent = displayName;
     
     // Update labels in gameplay screen
-    document.querySelector(`.left-side .key-bind`).textContent = keyBinds.leftDisplayName;
-    document.querySelector(`.right-side .key-bind`).textContent = keyBinds.rightDisplayName;
+    document.querySelector(`.super-button-hint.left-side .key-bind`).textContent = keyBinds.leftDisplayName;
+    document.querySelector(`.super-button-hint.right-side .key-bind`).textContent = keyBinds.rightDisplayName;
+
     
     activeCalibrateSide = null;
     playSound('pop');
@@ -477,7 +478,7 @@ function scheduleNextMole() {
 }
 
 function popMole(side) {
-    const moleContainer = document.querySelector(`.${side}-side`);
+    const moleContainer = document.querySelector(`.hole-container.${side}-side`);
     const mole = moleContainer.querySelector('.mole');
     const bubble = moleContainer.querySelector('.prompt-bubble');
     
@@ -495,8 +496,8 @@ function popMole(side) {
         }
         
         // Assign to cards
-        document.querySelector('.left-side .prompt-bubble').textContent = `${itemLeft.emoji} ${itemLeft.name}`;
-        document.querySelector('.right-side .prompt-bubble').textContent = `${itemRight.emoji} ${itemRight.name}`;
+        document.querySelector('.hole-container.left-side .prompt-bubble').textContent = `${itemLeft.emoji} ${itemLeft.name}`;
+        document.querySelector('.hole-container.right-side .prompt-bubble').textContent = `${itemRight.emoji} ${itemRight.name}`;
         
         // Choose which one is correct
         const targetSide = Math.random() > 0.5 ? 'left' : 'right';
@@ -504,7 +505,7 @@ function popMole(side) {
         gameState.currentMatchTarget = targetSide;
         
         bubble.classList.remove('hidden');
-        document.querySelector(`.${targetSide === 'left' ? 'right' : 'left'}-side .prompt-bubble`).classList.remove('hidden');
+        document.querySelector(`.hole-container.${targetSide === 'left' ? 'right' : 'left'}-side .prompt-bubble`).classList.remove('hidden');
         
         // Announce animal sound or name
         playSound('pop');
@@ -515,8 +516,8 @@ function popMole(side) {
     } else {
         // Classic simple pop-up
         bubble.classList.add('hidden');
-        document.querySelector('.left-side .prompt-bubble').classList.add('hidden');
-        document.querySelector('.right-side .prompt-bubble').classList.add('hidden');
+        document.querySelector('.hole-container.left-side .prompt-bubble').classList.add('hidden');
+        document.querySelector('.hole-container.right-side .prompt-bubble').classList.add('hidden');
         
         playSound('pop');
         // Speech guide for toddlers: say Left or Right
@@ -554,7 +555,7 @@ function hideMoles() {
 function triggerWhack(side) {
     if (!gameState.isPlaying) return;
     
-    const moleContainer = document.querySelector(`.${side}-side`);
+    const moleContainer = document.querySelector(`.hole-container.${side}-side`);
     const mole = moleContainer.querySelector('.mole');
     
     // Verify target matches pressed button
@@ -577,6 +578,7 @@ function triggerWhack(side) {
         updateScoreUI();
         
         // Confetti explosion coordinates
+
         const rect = moleContainer.querySelector('.hole-rim').getBoundingClientRect();
         const x = rect.left + rect.width / 2;
         const y = rect.top + rect.height / 3;
@@ -667,17 +669,34 @@ window.addEventListener('keydown', (e) => {
 // Touch/Mouse tap fallback for accessibility
 document.addEventListener('DOMContentLoaded', () => {
     // Setup keybindings labels
-    document.querySelector(`.left-side .key-bind`).textContent = keyBinds.leftDisplayName;
-    document.querySelector(`.right-side .key-bind`).textContent = keyBinds.rightDisplayName;
+    document.querySelector(`.super-button-hint.left-side .key-bind`).textContent = keyBinds.leftDisplayName;
+    document.querySelector(`.super-button-hint.right-side .key-bind`).textContent = keyBinds.rightDisplayName;
     
     // Visual indicators clickable for testing
-    document.querySelector('.left-side .button-capsule').addEventListener('mousedown', () => {
+    document.querySelector('.super-button-hint.left-side .button-capsule').addEventListener('mousedown', () => {
         flashIndicator('left');
         triggerWhack('left');
     });
-    document.querySelector('.right-side .button-capsule').addEventListener('mousedown', () => {
+    document.querySelector('.super-button-hint.right-side .button-capsule').addEventListener('mousedown', () => {
         flashIndicator('right');
         triggerWhack('right');
+    });
+    
+    // Touch/click directly on the mole holes
+    document.querySelectorAll('.hole-container').forEach(container => {
+        // Handle click
+        container.addEventListener('mousedown', () => {
+            const side = container.classList.contains('left-side') ? 'left' : 'right';
+            flashIndicator(side);
+            triggerWhack(side);
+        });
+        // Handle touch (with preventDefault to prevent zooming/double-taps)
+        container.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const side = container.classList.contains('left-side') ? 'left' : 'right';
+            flashIndicator(side);
+            triggerWhack(side);
+        });
     });
     
     // Setup audio/mute toggles

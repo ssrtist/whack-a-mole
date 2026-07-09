@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Super Mole Bash! 8BitDo Arcade</title>
+    <title>Whack-A-Mole</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐹</text></svg>">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -18,16 +18,13 @@
         <!-- 1. MAIN MENU SCREEN -->
         <div id="menu-screen" class="screen">
             <div class="logo-area">
-                <h1>SUPER MOLE BASH!</h1>
+                <h1>WHACK-A-MOLE</h1>
                 <p class="subtitle">A special two-button arcade game designed for the 8BitDo Retro Super Buttons!</p>
             </div>
             
             <div class="menu-options">
                 <button class="btn" onclick="setGameMode('classic')">
-                    🐹 Classic Mole Bash
-                </button>
-                <button class="btn btn-secondary" onclick="setGameMode('matching')">
-                    🐮 Sound & Animal Match
+                    🐹 Play Game
                 </button>
                 <button class="btn btn-secondary" onclick="showScreen('calibration-screen')">
                     ⚙️ Configure Buttons
@@ -58,8 +55,7 @@
             <div class="play-area">
                 <!-- Left Hole -->
                 <div class="hole-container left-side">
-                    <!-- Text popup indicator for toddler spelling/matching -->
-                    <div class="prompt-bubble hidden">COW</div>
+                    <!-- Removed text popup indicator -->
                     
                     <div class="hole-rim">
                         <!-- Left Mole SVG (Cyan Hardhat) -->
@@ -110,8 +106,7 @@
 
                 <!-- Right Hole -->
                 <div class="hole-container right-side">
-                    <!-- Text popup indicator for toddler spelling/matching -->
-                    <div class="prompt-bubble hidden">DUCK</div>
+                    <!-- Removed text popup indicator -->
                     
                     <div class="hole-rim">
                         <!-- Right Mole SVG (Pink Crown) -->

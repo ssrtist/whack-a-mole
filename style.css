@@ -298,34 +298,34 @@ p.subtitle {
 }
 
 .button-capsule {
-    width: 80px;
-    height: 80px;
+    width: 160px;
+    height: 160px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.2rem;
+    font-size: 3.5rem;
     font-weight: 700;
     color: white;
-    box-shadow: 0 8px 0px rgba(0,0,0,0.4);
+    box-shadow: 0 12px 0px rgba(0,0,0,0.4);
     position: relative;
-    border: 4px solid white;
+    border: 8px solid white;
     transition: transform 0.05s, box-shadow 0.05s;
 }
 
 .left-side .button-capsule {
     background: linear-gradient(135deg, var(--color-left) 0%, #0891b2 100%);
-    box-shadow: 0 8px 0px #047857, 0 10px 20px rgba(6, 182, 212, 0.3);
+    box-shadow: 0 12px 0px #047857, 0 15px 30px rgba(6, 182, 212, 0.3);
 }
 
 .right-side .button-capsule {
     background: linear-gradient(135deg, var(--color-right) 0%, #e11d48 100%);
-    box-shadow: 0 8px 0px #be123c, 0 10px 20px rgba(244, 63, 94, 0.3);
+    box-shadow: 0 12px 0px #be123c, 0 15px 30px rgba(244, 63, 94, 0.3);
 }
 
 /* Pressed States */
 .button-capsule.active {
-    transform: translateY(6px);
+    transform: translateY(10px);
     box-shadow: 0 2px 0px rgba(0,0,0,0.4) !important;
 }
 

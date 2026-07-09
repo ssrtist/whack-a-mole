@@ -34,15 +34,7 @@ let gameState = {
     currentMatchTarget: null // for learning mode
 };
 
-// Animals for matching mode
-const matchItems = [
-    { name: 'Cow', sound: 'moo', emoji: '🐮', verbal: 'cow' },
-    { name: 'Duck', sound: 'quack', emoji: '🦆', verbal: 'duck' },
-    { name: 'Dog', sound: 'bark', emoji: '🐶', verbal: 'dog' },
-    { name: 'Cat', sound: 'meow', emoji: '🐱', verbal: 'cat' },
-    { name: 'Frog', sound: 'ribbit', emoji: '🐸', verbal: 'frog' },
-    { name: 'Lion', sound: 'roar', emoji: '🦁', verbal: 'lion' }
-];
+// Removed matchItems
 
 // Initialize Audio Context on user interaction
 function initAudio() {
@@ -410,7 +402,7 @@ function showScreen(screenId) {
     
     // Trigger voice greeting on screens
     if (screenId === 'menu-screen') {
-        speak("Let's play Super Mole Bash! Pick a game mode.");
+        speak("Let's play Whack-A-Mole!");
         stopBgMusic();
     } else if (screenId === 'calibration-screen') {
         speak("Press a button to configure your controls.");
@@ -480,49 +472,15 @@ function scheduleNextMole() {
 function popMole(side) {
     const moleContainer = document.querySelector(`.hole-container.${side}-side`);
     const mole = moleContainer.querySelector('.mole');
-    const bubble = moleContainer.querySelector('.prompt-bubble');
     
     // Reset any previous hits
     mole.classList.remove('whacked');
     mole.classList.add('up');
     
-    // Matching or Classic Mode customization
-    if (gameState.currentMode === 'matching') {
-        // Pick target animals
-        const itemLeft = getRandomAnimal();
-        let itemRight = getRandomAnimal();
-        while (itemRight.name === itemLeft.name) {
-            itemRight = getRandomAnimal();
-        }
-        
-        // Assign to cards
-        document.querySelector('.hole-container.left-side .prompt-bubble').textContent = `${itemLeft.emoji} ${itemLeft.name}`;
-        document.querySelector('.hole-container.right-side .prompt-bubble').textContent = `${itemRight.emoji} ${itemRight.name}`;
-        
-        // Choose which one is correct
-        const targetSide = Math.random() > 0.5 ? 'left' : 'right';
-        const targetAnimal = targetSide === 'left' ? itemLeft : itemRight;
-        gameState.currentMatchTarget = targetSide;
-        
-        bubble.classList.remove('hidden');
-        document.querySelector(`.hole-container.${targetSide === 'left' ? 'right' : 'left'}-side .prompt-bubble`).classList.remove('hidden');
-        
-        // Announce animal sound or name
-        playSound('pop');
-        setTimeout(() => {
-            speak(`Where is the ${targetAnimal.verbal}?`);
-        }, 150);
-        
-    } else {
-        // Classic simple pop-up
-        bubble.classList.add('hidden');
-        document.querySelector('.hole-container.left-side .prompt-bubble').classList.add('hidden');
-        document.querySelector('.hole-container.right-side .prompt-bubble').classList.add('hidden');
-        
-        playSound('pop');
-        // Speech guide for toddlers: say Left or Right
-        speak(side);
-    }
+    // Classic simple pop-up
+    playSound('pop');
+    // Speech guide for toddlers: say Left or Right
+    speak(side);
     
     // Timeout for mole staying up
     // Speeds up slowly based on score
@@ -539,16 +497,11 @@ function popMole(side) {
     }, timeLimit);
 }
 
-function getRandomAnimal() {
-    return matchItems[Math.floor(Math.random() * matchItems.length)];
-}
+// Removed getRandomAnimal
 
 function hideMoles() {
     document.querySelectorAll('.mole').forEach(m => {
         m.classList.remove('up');
-    });
-    document.querySelectorAll('.prompt-bubble').forEach(b => {
-        b.classList.add('hidden');
     });
 }
 
@@ -559,13 +512,7 @@ function triggerWhack(side) {
     const mole = moleContainer.querySelector('.mole');
     
     // Verify target matches pressed button
-    let isCorrect = false;
-    
-    if (gameState.currentMode === 'matching') {
-        isCorrect = (side === gameState.currentMatchTarget) && mole.classList.contains('up');
-    } else {
-        isCorrect = mole.classList.contains('up') && (side === gameState.activeSide);
-    }
+    let isCorrect = mole.classList.contains('up') && (side === gameState.activeSide);
     
     if (isCorrect && !mole.classList.contains('whacked')) {
         // HIT!
@@ -727,6 +674,6 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Trigger first voice load
     setTimeout(() => {
-        speak("Welcome to Super Mole Bash!");
+        speak("Welcome to Whack-A-Mole!");
     }, 500);
 });

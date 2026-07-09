@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Super Mole Bash! 8BitDo Arcade</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐹</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Controls for sound & narration -->
+    <button id="voice-toggle" class="voice-button" title="Toggle Narration">🗣️</button>
+    <button id="mute-toggle" class="mute-button" title="Mute Sounds">🔊</button>
+
+    <div id="app-container">
+
+        <!-- 1. MAIN MENU SCREEN -->
+        <div id="menu-screen" class="screen">
+            <div class="logo-area">
+                <h1>SUPER MOLE BASH!</h1>
+                <p class="subtitle">A special two-button arcade game designed for the 8BitDo Retro Super Buttons!</p>
+            </div>
+            
+            <div class="menu-options">
+                <button class="btn" onclick="setGameMode('classic')">
+                    🐹 Classic Mole Bash
+                </button>
+                <button class="btn btn-secondary" onclick="setGameMode('matching')">
+                    🐮 Sound & Animal Match
+                </button>
+                <button class="btn btn-secondary" onclick="showScreen('calibration-screen')">
+                    ⚙️ Configure Buttons
+                </button>
+            </div>
+            
+            <!-- Quick instructions -->
+            <div style="font-size: 1.1rem; opacity: 0.6; text-align: center; max-width: 400px;">
+                💡 <b>How to play:</b> Assign your physical Left Super Button to <b>A</b> and Right Super Button to <b>B</b> (or click Configure to use any keys).
+            </div>
+        </div>
+
+        <!-- 2. GAME SCREEN -->
+        <div id="game-screen" class="screen hidden">
+            <!-- Stats bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Score:</span>
+                    <span id="score-val" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time:</span>
+                    <span id="time-left" class="stat-value">30</span>
+                </div>
+            </div>
+
+            <!-- Play Area (Two Holes) -->
+            <div class="play-area">
+                <!-- Left Hole -->
+                <div class="hole-container left-side">
+                    <!-- Text popup indicator for toddler spelling/matching -->
+                    <div class="prompt-bubble hidden">COW</div>
+                    
+                    <div class="hole-rim">
+                        <!-- Left Mole SVG (Cyan Hardhat) -->
+                        <svg class="mole" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Mole Body/Head -->
+                            <ellipse cx="50" cy="70" rx="35" ry="40" fill="#a16207" />
+                            <ellipse cx="50" cy="50" rx="28" ry="24" fill="#a16207" />
+                            
+                            <!-- Snout -->
+                            <ellipse cx="50" cy="72" rx="16" ry="12" fill="#fed7aa" />
+                            <!-- Nose -->
+                            <ellipse cx="50" cy="65" rx="8" ry="6" fill="#be185d" />
+                            <!-- Mouth -->
+                            <path d="M 44,76 Q 50,82 56,76" stroke="#be185d" stroke-width="3" fill="none" />
+                            
+                            <!-- Normal Eyes -->
+                            <g class="eye-normal">
+                                <circle cx="38" cy="48" r="7" fill="white" />
+                                <circle cx="38" cy="48" r="4" fill="black" />
+                                <circle cx="40" cy="46" r="2" fill="white" />
+                                
+                                <circle cx="62" cy="48" r="7" fill="white" />
+                                <circle cx="62" cy="48" r="4" fill="black" />
+                                <circle cx="64" cy="46" r="2" fill="white" />
+                            </g>
+                            
+                            <!-- Whacked Dizzy Eyes -->
+                            <g class="eye-whacked" style="display: none;">
+                                <!-- Left Eye X -->
+                                <path d="M 32,44 L 44,52 M 44,44 L 32,52" stroke="#be185d" stroke-width="4" stroke-linecap="round" />
+                                <!-- Right Eye X -->
+                                <path d="M 56,44 L 68,52 M 68,44 L 56,52" stroke="#be185d" stroke-width="4" stroke-linecap="round" />
+                            </g>
+                            
+                            <!-- Cheeks Blush -->
+                            <circle cx="26" cy="60" r="5" fill="#f43f5e" opacity="0.6" />
+                            <circle cx="74" cy="60" r="5" fill="#f43f5e" opacity="0.6" />
+                            
+                            <!-- Cyan Constructor Hardhat -->
+                            <path d="M 22,36 Q 50,15 78,36 Z" fill="#06b6d4" />
+                            <rect x="20" y="32" width="60" height="6" rx="3" fill="#0891b2" />
+                            <rect x="44" y="16" width="12" height="12" rx="2" fill="#0891b2" />
+                        </svg>
+                    </div>
+                    
+                    <div class="ground-mound"></div>
+                </div>
+
+                <!-- Right Hole -->
+                <div class="hole-container right-side">
+                    <!-- Text popup indicator for toddler spelling/matching -->
+                    <div class="prompt-bubble hidden">DUCK</div>
+                    
+                    <div class="hole-rim">
+                        <!-- Right Mole SVG (Pink Crown) -->
+                        <svg class="mole" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Mole Body/Head -->
+                            <ellipse cx="50" cy="70" rx="35" ry="40" fill="#854d0e" />
+                            <ellipse cx="50" cy="50" rx="28" ry="24" fill="#854d0e" />
+                            
+                            <!-- Snout -->
+                            <ellipse cx="50" cy="72" rx="16" ry="12" fill="#fef08a" />
+                            <!-- Nose -->
+                            <ellipse cx="50" cy="65" rx="8" ry="6" fill="#be185d" />
+                            <!-- Mouth -->
+                            <path d="M 44,76 Q 50,82 56,76" stroke="#be185d" stroke-width="3" fill="none" />
+                            
+                            <!-- Normal Eyes -->
+                            <g class="eye-normal">
+                                <circle cx="38" cy="48" r="7" fill="white" />
+                                <circle cx="38" cy="48" r="4" fill="black" />
+                                <circle cx="40" cy="46" r="2" fill="white" />
+                                
+                                <circle cx="62" cy="48" r="7" fill="white" />
+                                <circle cx="62" cy="48" r="4" fill="black" />
+                                <circle cx="64" cy="46" r="2" fill="white" />
+                            </g>
+                            
+                            <!-- Whacked Dizzy Eyes -->
+                            <g class="eye-whacked" style="display: none;">
+                                <!-- Left Eye X -->
+                                <path d="M 32,44 L 44,52 M 44,44 L 32,52" stroke="#be185d" stroke-width="4" stroke-linecap="round" />
+                                <!-- Right Eye X -->
+                                <path d="M 56,44 L 68,52 M 68,44 L 56,52" stroke="#be185d" stroke-width="4" stroke-linecap="round" />
+                            </g>
+                            
+                            <!-- Cheeks Blush -->
+                            <circle cx="26" cy="60" r="5" fill="#f43f5e" opacity="0.6" />
+                            <circle cx="74" cy="60" r="5" fill="#f43f5e" opacity="0.6" />
+                            
+                            <!-- Pink Royal Crown -->
+                            <path d="M 24,32 L 30,12 L 44,22 L 50,8 L 56,22 L 70,12 L 76,32 Z" fill="#f43f5e" />
+                            <rect x="20" y="30" width="60" height="5" rx="2" fill="#be185d" />
+                            <circle cx="30" cy="11" r="3" fill="#fbbf24" />
+                            <circle cx="50" cy="7" r="3" fill="#fbbf24" />
+                            <circle cx="70" cy="11" r="3" fill="#fbbf24" />
+                        </svg>
+                    </div>
+                    
+                    <div class="ground-mound"></div>
+                </div>
+            </div>
+
+            <!-- Virtual Keyboard indicators (showing mappings + simulation taps) -->
+            <div class="keyboard-hints">
+                <!-- Left Button Indicator -->
+                <div class="super-button-hint left-side">
+                    <div class="button-capsule">LEFT</div>
+                    <span class="button-label">Left Button</span>
+                    <span class="key-bind">A</span>
+                </div>
+                
+                <!-- Right Button Indicator -->
+                <div class="super-button-hint right-side">
+                    <div class="button-capsule">RIGHT</div>
+                    <span class="button-label">Right Button</span>
+                    <span class="key-bind">B</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. CONFIGURATION / CALIBRATION SCREEN -->
+        <div id="calibration-screen" class="screen hidden">
+            <div>
+                <h1>BUTTON SETUP</h1>
+                <p class="subtitle">Map your 8BitDo Super Buttons (or any keyboard buttons) to left & right gameplay sides.</p>
+            </div>
+            
+            <div class="calibration-box">
+                <div class="calibrate-row">
+                    <span class="calibrate-target">👈 Left Side Button:</span>
+                    <button id="calibrate-left" class="key-detector" onclick="startCalibration('left')">A</button>
+                </div>
+                
+                <div class="calibrate-row">
+                    <span class="calibrate-target">👉 Right Side Button:</span>
+                    <button id="calibrate-right" class="key-detector" onclick="startCalibration('right')">B</button>
+                </div>
+                
+                <div style="font-size: 1rem; opacity: 0.7; text-align: center;">
+                    💡 Click a button above, then press the corresponding key on your keyboard to save the binding!
+                </div>
+            </div>
+            
+            <button class="btn btn-secondary" onclick="showScreen('menu-screen')">
+                🔙 Save & Go Back
+            </button>
+        </div>
+
+    </div>
+
+    <!-- 4. VICTORY MODAL OVERLAY -->
+    <div id="victory-modal" class="victory-modal hidden">
+        <h2 style="font-size: 2.8rem; color: white;">ROUND OVER!</h2>
+        <div id="victory-stars" class="victory-stars">⭐⭐⭐</div>
+        <p id="victory-praise" style="font-size: 1.6rem; color: var(--color-accent); margin-bottom: 10px;">Fantastic job!</p>
+        <p style="font-size: 1.4rem; margin-bottom: 25px;">You bashed <span id="victory-score" style="font-size: 2rem; font-weight: bold; color: white;">0</span> moles!</p>
+        
+        <button class="btn" onclick="closeVictoryModal()">
+            🎮 Play Again!
+        </button>
+    </div>
+
+    <!-- Inject style override for normal vs whacked eyes -->
+    <style>
+        .mole.whacked .eye-normal { display: none !important; }
+        .mole.whacked .eye-whacked { display: block !important; }
+    </style>
+
+    <script src="app.js"></script>
+</body>
+</html>

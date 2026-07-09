@@ -26,6 +26,11 @@
     -webkit-user-select: none;
 }
 
+.hidden {
+    display: none !important;
+}
+
+
 body {
     font-family: var(--font-primary);
     background: radial-gradient(circle at center, #1e154a 0%, var(--bg-dark) 100%);

@@ -263,24 +263,31 @@ function stopBgMusic() {
 
 // Speech Engine using SpeechSynthesis
 function speak(text) {
-    if (!speechEnabled || audioMuted) return;
+    if (!speechEnabled || audioMuted || !window.speechSynthesis) return;
     
-    // Stop any ongoing speech
-    window.speechSynthesis.cancel();
-    
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 1.1; // Friendly and fast
-    utterance.pitch = 1.3; // Higher, kid-friendly pitch
-    
-    // Use first English voice if available
-    const voices = window.speechSynthesis.getVoices();
-    const enVoice = voices.find(v => v.lang.startsWith('en'));
-    if (enVoice) {
-        utterance.voice = enVoice;
+    try {
+        // Stop any ongoing speech
+        window.speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 1.1; // Friendly and fast
+        utterance.pitch = 1.3; // Higher, kid-friendly pitch
+        
+        // Use first English voice if available
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+            const enVoice = voices.find(v => v.lang && v.lang.startsWith('en'));
+            if (enVoice) {
+                utterance.voice = enVoice;
+            }
+        }
+        
+        window.speechSynthesis.speak(utterance);
+    } catch (e) {
+        console.warn("Speech synthesis failed: ", e);
     }
-    
-    window.speechSynthesis.speak(utterance);
 }
+
 
 // Particle System for Hits
 function createParticles(x, y, color) {
@@ -680,7 +687,7 @@ document.addEventListener('DOMContentLoaded', () => {
         muteBtn.innerHTML = audioMuted ? '🔈' : '🔊';
         if (audioMuted) {
             stopBgMusic();
-            window.speechSynthesis.cancel();
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
         } else {
             initAudio();
             if (gameState.isPlaying) startBgMusic();
@@ -695,7 +702,7 @@ document.addEventListener('DOMContentLoaded', () => {
             speak("Voice guide on!");
         } else {
             voiceBtn.classList.add('off');
-            window.speechSynthesis.cancel();
+            if (window.speechSynthesis) window.speechSynthesis.cancel();
         }
     });
     

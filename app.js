@@ -86,7 +86,7 @@ function playSound(type) {
             const gain2a = audioCtx.createGain();
             osc2a.type = 'triangle';
             osc2a.frequency.setValueAtTime(300, now);
-            osc2a.frequency.quadraticRampToValueAtTime(100, now + 0.25);
+            osc2a.frequency.exponentialRampToValueAtTime(100, now + 0.25);
             gain2a.gain.setValueAtTime(0.2, now);
             gain2a.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
             osc2a.connect(gain2a);
@@ -99,7 +99,7 @@ function playSound(type) {
             const gain2b = audioCtx.createGain();
             osc2b.type = 'sine';
             osc2b.frequency.setValueAtTime(450, now);
-            osc2b.frequency.quadraticRampToValueAtTime(150, now + 0.2);
+            osc2b.frequency.exponentialRampToValueAtTime(150, now + 0.2);
             gain2b.gain.setValueAtTime(0.1, now);
             gain2b.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
             osc2b.connect(gain2b);
